@@ -1,9 +1,7 @@
-import express from "express";
-import { prisma } from "@collab/db";
+import app from "./app";
 
-const app = express();
-app.get("/health", async (_req, res) => {
-  const users = await prisma.user.count();
-  res.json({ ok: true, users });
+const PORT = 4000;
+
+app.listen(PORT, () => {
+  console.log(`API running on port ${PORT}`);
 });
-app.listen(4000, () => console.log("api on :4000"));

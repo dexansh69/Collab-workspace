@@ -3,3 +3,6 @@ dist
 .env
 .turbo
 packages/db/generated
+.env
+.env.*
+!.env.example

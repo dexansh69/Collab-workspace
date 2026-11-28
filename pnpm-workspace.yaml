@@ -6,6 +6,8 @@ allowBuilds:
 permissions:
   '@prisma/engines':
     build: true
+  bcrypt:
+    build: true
   builds:
     skills: true
   esbuild:

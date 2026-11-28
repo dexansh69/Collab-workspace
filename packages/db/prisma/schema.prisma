@@ -1,18 +1,183 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Get a free hosted Postgres database in seconds: `npx create-db`
 
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
+
+enum WorkspaceRole {
+  OWNER
+  EDITOR
+  VIEWER
+}
+
+enum DocumentRole {
+  EDITOR
+  VIEWER
+}
+
 model User {
-  id        String   @id @default(uuid())
-  email     String   @unique
-  createdAt DateTime @default(now())
+  id              String    @id @default(uuid())
+  username            String?
+  email           String    @unique
+  passwordHash    String
+  emailVerifiedAt DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  workspaceMemberships WorkspaceMember[]
+  documentMemberships  DocumentMember[]
+  comments             Comment[]
+  createdWorkspaces    Workspace[] @relation("WorkspaceCreator")
+  createdDocuments     Document[]  @relation("DocumentCreator")
+  createdVersions      DocumentVersion[]
+}
+
+model Workspace {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  createdBy  User              @relation("WorkspaceCreator", fields: [createdById], references: [id])
+  members    WorkspaceMember[]
+  folders    Folder[]
+  documents  Document[]
+
+  @@index([createdById])
+}
+
+model WorkspaceMember {
+  id          String        @id @default(uuid())
+  workspaceId String
+  userId      String
+  role        WorkspaceRole @default(EDITOR)
+  joinedAt    DateTime      @default(now())
+
+  workspace Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, userId])
+  @@index([userId])
+}
+
+model Folder {
+  id          String   @id @default(uuid())
+  name        String
+  workspaceId String
+  parentId    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  parent    Folder?    @relation("FolderHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children  Folder[]   @relation("FolderHierarchy")
+  documents Document[]
+
+  @@index([workspaceId])
+  @@index([parentId])
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  title       String
+  workspaceId String
+  folderId    String?
+  createdById String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  folder    Folder?           @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  createdBy User              @relation("DocumentCreator", fields: [createdById], references: [id])
+  members   DocumentMember[]
+  updates   DocumentUpdate[]
+  snapshots DocumentSnapshot[]
+  versions  DocumentVersion[]
+  comments  Comment[]
+
+  @@index([workspaceId])
+  @@index([folderId])
+  @@index([createdById])
+}
+
+model DocumentMember {
+  id         String       @id @default(uuid())
+  documentId String
+  userId     String
+  role       DocumentRole @default(EDITOR)
+  createdAt  DateTime     @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, userId])
+  @@index([userId])
+}
+
+model DocumentUpdate {
+  id         String   @id @default(uuid())
+  documentId String
+  sequence   BigInt
+  update     Bytes
+  createdAt  DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, sequence])
+  @@index([documentId, createdAt])
+}
+
+model DocumentSnapshot {
+  id                  String   @id @default(uuid())
+  documentId          String
+  state               Bytes
+  lastIncludedSequence BigInt
+  createdAt           DateTime @default(now())
+
+  document Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@index([documentId, createdAt])
+}
+
+model DocumentVersion {
+  id         String   @id @default(uuid())
+  documentId String
+  version    Int
+  content    Json
+  createdById String
+  message    String?
+  createdAt  DateTime @default(now())
+
+  document  Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdBy User     @relation(fields: [createdById], references: [id])
+
+  @@unique([documentId, version])
+  @@index([documentId, createdAt])
+  @@index([createdById])
+}
+
+model Comment {
+  id         String   @id @default(uuid())
+  documentId String
+  userId     String
+  content    String
+  parentId   String?
+  resolved   Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  document Document  @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent   Comment?  @relation("CommentReplies", fields: [parentId], references: [id], onDelete: Cascade)
+  replies  Comment[] @relation("CommentReplies")
+
+  @@index([documentId, createdAt])
+  @@index([userId])
+  @@index([parentId])
 }

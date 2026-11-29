@@ -402,7 +402,6 @@ export const ModelName = {
   WorkspaceMember: 'WorkspaceMember',
   Folder: 'Folder',
   Document: 'Document',
-  DocumentMember: 'DocumentMember',
   DocumentUpdate: 'DocumentUpdate',
   DocumentSnapshot: 'DocumentSnapshot',
   DocumentVersion: 'DocumentVersion',
@@ -422,7 +421,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "workspace" | "workspaceMember" | "folder" | "document" | "documentMember" | "documentUpdate" | "documentSnapshot" | "documentVersion" | "comment"
+    modelProps: "user" | "workspace" | "workspaceMember" | "folder" | "document" | "documentUpdate" | "documentSnapshot" | "documentVersion" | "comment"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -796,80 +795,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
-    DocumentMember: {
-      payload: Prisma.$DocumentMemberPayload<ExtArgs>
-      fields: Prisma.DocumentMemberFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.DocumentMemberFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.DocumentMemberFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>
-        }
-        findFirst: {
-          args: Prisma.DocumentMemberFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.DocumentMemberFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>
-        }
-        findMany: {
-          args: Prisma.DocumentMemberFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>[]
-        }
-        create: {
-          args: Prisma.DocumentMemberCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>
-        }
-        createMany: {
-          args: Prisma.DocumentMemberCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.DocumentMemberCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>[]
-        }
-        delete: {
-          args: Prisma.DocumentMemberDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>
-        }
-        update: {
-          args: Prisma.DocumentMemberUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>
-        }
-        deleteMany: {
-          args: Prisma.DocumentMemberDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.DocumentMemberUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.DocumentMemberUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>[]
-        }
-        upsert: {
-          args: Prisma.DocumentMemberUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$DocumentMemberPayload>
-        }
-        aggregate: {
-          args: Prisma.DocumentMemberAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateDocumentMember>
-        }
-        groupBy: {
-          args: Prisma.DocumentMemberGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.DocumentMemberGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.DocumentMemberCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.DocumentMemberCountAggregateOutputType> | number
-        }
-      }
-    }
     DocumentUpdate: {
       payload: Prisma.$DocumentUpdatePayload<ExtArgs>
       fields: Prisma.DocumentUpdateFieldRefs
@@ -1210,7 +1135,6 @@ export const UserScalarFieldEnum = {
   username: 'username',
   email: 'email',
   passwordHash: 'passwordHash',
-  emailVerifiedAt: 'emailVerifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1266,21 +1190,9 @@ export const DocumentScalarFieldEnum = {
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
 
 
-export const DocumentMemberScalarFieldEnum = {
-  id: 'id',
-  documentId: 'documentId',
-  userId: 'userId',
-  role: 'role',
-  createdAt: 'createdAt'
-} as const
-
-export type DocumentMemberScalarFieldEnum = (typeof DocumentMemberScalarFieldEnum)[keyof typeof DocumentMemberScalarFieldEnum]
-
-
 export const DocumentUpdateScalarFieldEnum = {
   id: 'id',
   documentId: 'documentId',
-  sequence: 'sequence',
   update: 'update',
   createdAt: 'createdAt'
 } as const
@@ -1292,7 +1204,7 @@ export const DocumentSnapshotScalarFieldEnum = {
   id: 'id',
   documentId: 'documentId',
   state: 'state',
-  lastIncludedSequence: 'lastIncludedSequence',
+  lastUpdateId: 'lastUpdateId',
   createdAt: 'createdAt'
 } as const
 
@@ -1303,7 +1215,8 @@ export const DocumentVersionScalarFieldEnum = {
   id: 'id',
   documentId: 'documentId',
   version: 'version',
-  content: 'content',
+  state: 'state',
+  lastUpdateId: 'lastUpdateId',
   createdById: 'createdById',
   message: 'message',
   createdAt: 'createdAt'
@@ -1334,13 +1247,6 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
-
-
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1355,15 +1261,6 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -1415,20 +1312,6 @@ export type ListEnumWorkspaceRoleFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
- * Reference to a field of type 'DocumentRole'
- */
-export type EnumDocumentRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentRole'>
-    
-
-
-/**
- * Reference to a field of type 'DocumentRole[]'
- */
-export type ListEnumDocumentRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DocumentRole[]'>
-    
-
-
-/**
  * Reference to a field of type 'BigInt'
  */
 export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
@@ -1467,20 +1350,6 @@ export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'In
  * Reference to a field of type 'Int[]'
  */
 export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -1660,7 +1529,6 @@ export type GlobalOmitConfig = {
   workspaceMember?: Prisma.WorkspaceMemberOmit
   folder?: Prisma.FolderOmit
   document?: Prisma.DocumentOmit
-  documentMember?: Prisma.DocumentMemberOmit
   documentUpdate?: Prisma.DocumentUpdateOmit
   documentSnapshot?: Prisma.DocumentSnapshotOmit
   documentVersion?: Prisma.DocumentVersionOmit

@@ -201,7 +201,6 @@ export type DocumentWhereInput = {
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
   folder?: Prisma.XOR<Prisma.FolderNullableScalarRelationFilter, Prisma.FolderWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  members?: Prisma.DocumentMemberListRelationFilter
   updates?: Prisma.DocumentUpdateListRelationFilter
   snapshots?: Prisma.DocumentSnapshotListRelationFilter
   versions?: Prisma.DocumentVersionListRelationFilter
@@ -219,7 +218,6 @@ export type DocumentOrderByWithRelationInput = {
   workspace?: Prisma.WorkspaceOrderByWithRelationInput
   folder?: Prisma.FolderOrderByWithRelationInput
   createdBy?: Prisma.UserOrderByWithRelationInput
-  members?: Prisma.DocumentMemberOrderByRelationAggregateInput
   updates?: Prisma.DocumentUpdateOrderByRelationAggregateInput
   snapshots?: Prisma.DocumentSnapshotOrderByRelationAggregateInput
   versions?: Prisma.DocumentVersionOrderByRelationAggregateInput
@@ -240,7 +238,6 @@ export type DocumentWhereUniqueInput = Prisma.AtLeast<{
   workspace?: Prisma.XOR<Prisma.WorkspaceScalarRelationFilter, Prisma.WorkspaceWhereInput>
   folder?: Prisma.XOR<Prisma.FolderNullableScalarRelationFilter, Prisma.FolderWhereInput> | null
   createdBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
-  members?: Prisma.DocumentMemberListRelationFilter
   updates?: Prisma.DocumentUpdateListRelationFilter
   snapshots?: Prisma.DocumentSnapshotListRelationFilter
   versions?: Prisma.DocumentVersionListRelationFilter
@@ -281,7 +278,6 @@ export type DocumentCreateInput = {
   workspace: Prisma.WorkspaceCreateNestedOneWithoutDocumentsInput
   folder?: Prisma.FolderCreateNestedOneWithoutDocumentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedDocumentsInput
-  members?: Prisma.DocumentMemberCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionCreateNestedManyWithoutDocumentInput
@@ -296,7 +292,6 @@ export type DocumentUncheckedCreateInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  members?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateUncheckedCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotUncheckedCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
@@ -311,7 +306,6 @@ export type DocumentUpdateInput = {
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutDocumentsNestedInput
   folder?: Prisma.FolderUpdateOneWithoutDocumentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput
-  members?: Prisma.DocumentMemberUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUpdateManyWithoutDocumentNestedInput
@@ -326,7 +320,6 @@ export type DocumentUncheckedUpdateInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.DocumentMemberUncheckedUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUncheckedUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
@@ -531,20 +524,6 @@ export type DocumentUncheckedUpdateManyWithoutFolderNestedInput = {
   deleteMany?: Prisma.DocumentScalarWhereInput | Prisma.DocumentScalarWhereInput[]
 }
 
-export type DocumentCreateNestedOneWithoutMembersInput = {
-  create?: Prisma.XOR<Prisma.DocumentCreateWithoutMembersInput, Prisma.DocumentUncheckedCreateWithoutMembersInput>
-  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutMembersInput
-  connect?: Prisma.DocumentWhereUniqueInput
-}
-
-export type DocumentUpdateOneRequiredWithoutMembersNestedInput = {
-  create?: Prisma.XOR<Prisma.DocumentCreateWithoutMembersInput, Prisma.DocumentUncheckedCreateWithoutMembersInput>
-  connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutMembersInput
-  upsert?: Prisma.DocumentUpsertWithoutMembersInput
-  connect?: Prisma.DocumentWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.DocumentUpdateToOneWithWhereWithoutMembersInput, Prisma.DocumentUpdateWithoutMembersInput>, Prisma.DocumentUncheckedUpdateWithoutMembersInput>
-}
-
 export type DocumentCreateNestedOneWithoutUpdatesInput = {
   create?: Prisma.XOR<Prisma.DocumentCreateWithoutUpdatesInput, Prisma.DocumentUncheckedCreateWithoutUpdatesInput>
   connectOrCreate?: Prisma.DocumentCreateOrConnectWithoutUpdatesInput
@@ -608,7 +587,6 @@ export type DocumentCreateWithoutCreatedByInput = {
   updatedAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutDocumentsInput
   folder?: Prisma.FolderCreateNestedOneWithoutDocumentsInput
-  members?: Prisma.DocumentMemberCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionCreateNestedManyWithoutDocumentInput
@@ -622,7 +600,6 @@ export type DocumentUncheckedCreateWithoutCreatedByInput = {
   folderId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  members?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateUncheckedCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotUncheckedCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
@@ -675,7 +652,6 @@ export type DocumentCreateWithoutWorkspaceInput = {
   updatedAt?: Date | string
   folder?: Prisma.FolderCreateNestedOneWithoutDocumentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedDocumentsInput
-  members?: Prisma.DocumentMemberCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionCreateNestedManyWithoutDocumentInput
@@ -689,7 +665,6 @@ export type DocumentUncheckedCreateWithoutWorkspaceInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  members?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateUncheckedCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotUncheckedCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
@@ -729,7 +704,6 @@ export type DocumentCreateWithoutFolderInput = {
   updatedAt?: Date | string
   workspace: Prisma.WorkspaceCreateNestedOneWithoutDocumentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedDocumentsInput
-  members?: Prisma.DocumentMemberCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionCreateNestedManyWithoutDocumentInput
@@ -743,7 +717,6 @@ export type DocumentUncheckedCreateWithoutFolderInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  members?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateUncheckedCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotUncheckedCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
@@ -776,78 +749,6 @@ export type DocumentUpdateManyWithWhereWithoutFolderInput = {
   data: Prisma.XOR<Prisma.DocumentUpdateManyMutationInput, Prisma.DocumentUncheckedUpdateManyWithoutFolderInput>
 }
 
-export type DocumentCreateWithoutMembersInput = {
-  id?: string
-  title: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  workspace: Prisma.WorkspaceCreateNestedOneWithoutDocumentsInput
-  folder?: Prisma.FolderCreateNestedOneWithoutDocumentsInput
-  createdBy: Prisma.UserCreateNestedOneWithoutCreatedDocumentsInput
-  updates?: Prisma.DocumentUpdateCreateNestedManyWithoutDocumentInput
-  snapshots?: Prisma.DocumentSnapshotCreateNestedManyWithoutDocumentInput
-  versions?: Prisma.DocumentVersionCreateNestedManyWithoutDocumentInput
-  comments?: Prisma.CommentCreateNestedManyWithoutDocumentInput
-}
-
-export type DocumentUncheckedCreateWithoutMembersInput = {
-  id?: string
-  title: string
-  workspaceId: string
-  folderId?: string | null
-  createdById: string
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  updates?: Prisma.DocumentUpdateUncheckedCreateNestedManyWithoutDocumentInput
-  snapshots?: Prisma.DocumentSnapshotUncheckedCreateNestedManyWithoutDocumentInput
-  versions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
-  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutDocumentInput
-}
-
-export type DocumentCreateOrConnectWithoutMembersInput = {
-  where: Prisma.DocumentWhereUniqueInput
-  create: Prisma.XOR<Prisma.DocumentCreateWithoutMembersInput, Prisma.DocumentUncheckedCreateWithoutMembersInput>
-}
-
-export type DocumentUpsertWithoutMembersInput = {
-  update: Prisma.XOR<Prisma.DocumentUpdateWithoutMembersInput, Prisma.DocumentUncheckedUpdateWithoutMembersInput>
-  create: Prisma.XOR<Prisma.DocumentCreateWithoutMembersInput, Prisma.DocumentUncheckedCreateWithoutMembersInput>
-  where?: Prisma.DocumentWhereInput
-}
-
-export type DocumentUpdateToOneWithWhereWithoutMembersInput = {
-  where?: Prisma.DocumentWhereInput
-  data: Prisma.XOR<Prisma.DocumentUpdateWithoutMembersInput, Prisma.DocumentUncheckedUpdateWithoutMembersInput>
-}
-
-export type DocumentUpdateWithoutMembersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutDocumentsNestedInput
-  folder?: Prisma.FolderUpdateOneWithoutDocumentsNestedInput
-  createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput
-  updates?: Prisma.DocumentUpdateUpdateManyWithoutDocumentNestedInput
-  snapshots?: Prisma.DocumentSnapshotUpdateManyWithoutDocumentNestedInput
-  versions?: Prisma.DocumentVersionUpdateManyWithoutDocumentNestedInput
-  comments?: Prisma.CommentUpdateManyWithoutDocumentNestedInput
-}
-
-export type DocumentUncheckedUpdateWithoutMembersInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  workspaceId?: Prisma.StringFieldUpdateOperationsInput | string
-  folderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  createdById?: Prisma.StringFieldUpdateOperationsInput | string
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updates?: Prisma.DocumentUpdateUncheckedUpdateManyWithoutDocumentNestedInput
-  snapshots?: Prisma.DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput
-  versions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
-  comments?: Prisma.CommentUncheckedUpdateManyWithoutDocumentNestedInput
-}
-
 export type DocumentCreateWithoutUpdatesInput = {
   id?: string
   title: string
@@ -856,7 +757,6 @@ export type DocumentCreateWithoutUpdatesInput = {
   workspace: Prisma.WorkspaceCreateNestedOneWithoutDocumentsInput
   folder?: Prisma.FolderCreateNestedOneWithoutDocumentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedDocumentsInput
-  members?: Prisma.DocumentMemberCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionCreateNestedManyWithoutDocumentInput
   comments?: Prisma.CommentCreateNestedManyWithoutDocumentInput
@@ -870,7 +770,6 @@ export type DocumentUncheckedCreateWithoutUpdatesInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  members?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotUncheckedCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutDocumentInput
@@ -900,7 +799,6 @@ export type DocumentUpdateWithoutUpdatesInput = {
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutDocumentsNestedInput
   folder?: Prisma.FolderUpdateOneWithoutDocumentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput
-  members?: Prisma.DocumentMemberUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUpdateManyWithoutDocumentNestedInput
   comments?: Prisma.CommentUpdateManyWithoutDocumentNestedInput
@@ -914,7 +812,6 @@ export type DocumentUncheckedUpdateWithoutUpdatesInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.DocumentMemberUncheckedUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutDocumentNestedInput
@@ -928,7 +825,6 @@ export type DocumentCreateWithoutSnapshotsInput = {
   workspace: Prisma.WorkspaceCreateNestedOneWithoutDocumentsInput
   folder?: Prisma.FolderCreateNestedOneWithoutDocumentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedDocumentsInput
-  members?: Prisma.DocumentMemberCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionCreateNestedManyWithoutDocumentInput
   comments?: Prisma.CommentCreateNestedManyWithoutDocumentInput
@@ -942,7 +838,6 @@ export type DocumentUncheckedCreateWithoutSnapshotsInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  members?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateUncheckedCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutDocumentInput
@@ -972,7 +867,6 @@ export type DocumentUpdateWithoutSnapshotsInput = {
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutDocumentsNestedInput
   folder?: Prisma.FolderUpdateOneWithoutDocumentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput
-  members?: Prisma.DocumentMemberUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUpdateManyWithoutDocumentNestedInput
   comments?: Prisma.CommentUpdateManyWithoutDocumentNestedInput
@@ -986,7 +880,6 @@ export type DocumentUncheckedUpdateWithoutSnapshotsInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.DocumentMemberUncheckedUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUncheckedUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutDocumentNestedInput
@@ -1000,7 +893,6 @@ export type DocumentCreateWithoutVersionsInput = {
   workspace: Prisma.WorkspaceCreateNestedOneWithoutDocumentsInput
   folder?: Prisma.FolderCreateNestedOneWithoutDocumentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedDocumentsInput
-  members?: Prisma.DocumentMemberCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotCreateNestedManyWithoutDocumentInput
   comments?: Prisma.CommentCreateNestedManyWithoutDocumentInput
@@ -1014,7 +906,6 @@ export type DocumentUncheckedCreateWithoutVersionsInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  members?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateUncheckedCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotUncheckedCreateNestedManyWithoutDocumentInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutDocumentInput
@@ -1044,7 +935,6 @@ export type DocumentUpdateWithoutVersionsInput = {
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutDocumentsNestedInput
   folder?: Prisma.FolderUpdateOneWithoutDocumentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput
-  members?: Prisma.DocumentMemberUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUpdateManyWithoutDocumentNestedInput
   comments?: Prisma.CommentUpdateManyWithoutDocumentNestedInput
@@ -1058,7 +948,6 @@ export type DocumentUncheckedUpdateWithoutVersionsInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.DocumentMemberUncheckedUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUncheckedUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutDocumentNestedInput
@@ -1072,7 +961,6 @@ export type DocumentCreateWithoutCommentsInput = {
   workspace: Prisma.WorkspaceCreateNestedOneWithoutDocumentsInput
   folder?: Prisma.FolderCreateNestedOneWithoutDocumentsInput
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedDocumentsInput
-  members?: Prisma.DocumentMemberCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionCreateNestedManyWithoutDocumentInput
@@ -1086,7 +974,6 @@ export type DocumentUncheckedCreateWithoutCommentsInput = {
   createdById: string
   createdAt?: Date | string
   updatedAt?: Date | string
-  members?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutDocumentInput
   updates?: Prisma.DocumentUpdateUncheckedCreateNestedManyWithoutDocumentInput
   snapshots?: Prisma.DocumentSnapshotUncheckedCreateNestedManyWithoutDocumentInput
   versions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDocumentInput
@@ -1116,7 +1003,6 @@ export type DocumentUpdateWithoutCommentsInput = {
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutDocumentsNestedInput
   folder?: Prisma.FolderUpdateOneWithoutDocumentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput
-  members?: Prisma.DocumentMemberUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUpdateManyWithoutDocumentNestedInput
@@ -1130,7 +1016,6 @@ export type DocumentUncheckedUpdateWithoutCommentsInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.DocumentMemberUncheckedUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUncheckedUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
@@ -1152,7 +1037,6 @@ export type DocumentUpdateWithoutCreatedByInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutDocumentsNestedInput
   folder?: Prisma.FolderUpdateOneWithoutDocumentsNestedInput
-  members?: Prisma.DocumentMemberUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUpdateManyWithoutDocumentNestedInput
@@ -1166,7 +1050,6 @@ export type DocumentUncheckedUpdateWithoutCreatedByInput = {
   folderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.DocumentMemberUncheckedUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUncheckedUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
@@ -1198,7 +1081,6 @@ export type DocumentUpdateWithoutWorkspaceInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   folder?: Prisma.FolderUpdateOneWithoutDocumentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput
-  members?: Prisma.DocumentMemberUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUpdateManyWithoutDocumentNestedInput
@@ -1212,7 +1094,6 @@ export type DocumentUncheckedUpdateWithoutWorkspaceInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.DocumentMemberUncheckedUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUncheckedUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
@@ -1244,7 +1125,6 @@ export type DocumentUpdateWithoutFolderInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspace?: Prisma.WorkspaceUpdateOneRequiredWithoutDocumentsNestedInput
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput
-  members?: Prisma.DocumentMemberUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUpdateManyWithoutDocumentNestedInput
@@ -1258,7 +1138,6 @@ export type DocumentUncheckedUpdateWithoutFolderInput = {
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  members?: Prisma.DocumentMemberUncheckedUpdateManyWithoutDocumentNestedInput
   updates?: Prisma.DocumentUpdateUncheckedUpdateManyWithoutDocumentNestedInput
   snapshots?: Prisma.DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput
   versions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDocumentNestedInput
@@ -1280,7 +1159,6 @@ export type DocumentUncheckedUpdateManyWithoutFolderInput = {
  */
 
 export type DocumentCountOutputType = {
-  members: number
   updates: number
   snapshots: number
   versions: number
@@ -1288,7 +1166,6 @@ export type DocumentCountOutputType = {
 }
 
 export type DocumentCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  members?: boolean | DocumentCountOutputTypeCountMembersArgs
   updates?: boolean | DocumentCountOutputTypeCountUpdatesArgs
   snapshots?: boolean | DocumentCountOutputTypeCountSnapshotsArgs
   versions?: boolean | DocumentCountOutputTypeCountVersionsArgs
@@ -1303,13 +1180,6 @@ export type DocumentCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the DocumentCountOutputType
    */
   select?: Prisma.DocumentCountOutputTypeSelect<ExtArgs> | null
-}
-
-/**
- * DocumentCountOutputType without action
- */
-export type DocumentCountOutputTypeCountMembersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DocumentMemberWhereInput
 }
 
 /**
@@ -1352,7 +1222,6 @@ export type DocumentSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   folder?: boolean | Prisma.Document$folderArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  members?: boolean | Prisma.Document$membersArgs<ExtArgs>
   updates?: boolean | Prisma.Document$updatesArgs<ExtArgs>
   snapshots?: boolean | Prisma.Document$snapshotsArgs<ExtArgs>
   versions?: boolean | Prisma.Document$versionsArgs<ExtArgs>
@@ -1401,7 +1270,6 @@ export type DocumentInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   workspace?: boolean | Prisma.WorkspaceDefaultArgs<ExtArgs>
   folder?: boolean | Prisma.Document$folderArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  members?: boolean | Prisma.Document$membersArgs<ExtArgs>
   updates?: boolean | Prisma.Document$updatesArgs<ExtArgs>
   snapshots?: boolean | Prisma.Document$snapshotsArgs<ExtArgs>
   versions?: boolean | Prisma.Document$versionsArgs<ExtArgs>
@@ -1425,7 +1293,6 @@ export type $DocumentPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     workspace: Prisma.$WorkspacePayload<ExtArgs>
     folder: Prisma.$FolderPayload<ExtArgs> | null
     createdBy: Prisma.$UserPayload<ExtArgs>
-    members: Prisma.$DocumentMemberPayload<ExtArgs>[]
     updates: Prisma.$DocumentUpdatePayload<ExtArgs>[]
     snapshots: Prisma.$DocumentSnapshotPayload<ExtArgs>[]
     versions: Prisma.$DocumentVersionPayload<ExtArgs>[]
@@ -1836,7 +1703,6 @@ export interface Prisma__DocumentClient<T, Null = never, ExtArgs extends runtime
   workspace<T extends Prisma.WorkspaceDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkspaceDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkspaceClient<runtime.Types.Result.GetResult<Prisma.$WorkspacePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   folder<T extends Prisma.Document$folderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$folderArgs<ExtArgs>>): Prisma.Prisma__FolderClient<runtime.Types.Result.GetResult<Prisma.$FolderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   createdBy<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  members<T extends Prisma.Document$membersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$membersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   updates<T extends Prisma.Document$updatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$updatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentUpdatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   snapshots<T extends Prisma.Document$snapshotsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$snapshotsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentSnapshotPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   versions<T extends Prisma.Document$versionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Document$versionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2294,30 +2160,6 @@ export type Document$folderArgs<ExtArgs extends runtime.Types.Extensions.Interna
    */
   include?: Prisma.FolderInclude<ExtArgs> | null
   where?: Prisma.FolderWhereInput
-}
-
-/**
- * Document.members
- */
-export type Document$membersArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DocumentMember
-   */
-  select?: Prisma.DocumentMemberSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the DocumentMember
-   */
-  omit?: Prisma.DocumentMemberOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.DocumentMemberInclude<ExtArgs> | null
-  where?: Prisma.DocumentMemberWhereInput
-  orderBy?: Prisma.DocumentMemberOrderByWithRelationInput | Prisma.DocumentMemberOrderByWithRelationInput[]
-  cursor?: Prisma.DocumentMemberWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.DocumentMemberScalarFieldEnum | Prisma.DocumentMemberScalarFieldEnum[]
 }
 
 /**

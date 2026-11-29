@@ -43,11 +43,6 @@ export type Folder = Prisma.FolderModel
  */
 export type Document = Prisma.DocumentModel
 /**
- * Model DocumentMember
- * 
- */
-export type DocumentMember = Prisma.DocumentMemberModel
-/**
  * Model DocumentUpdate
  * 
  */

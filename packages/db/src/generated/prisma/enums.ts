@@ -16,11 +16,3 @@ export const WorkspaceRole = {
 } as const
 
 export type WorkspaceRole = (typeof WorkspaceRole)[keyof typeof WorkspaceRole]
-
-
-export const DocumentRole = {
-  EDITOR: 'EDITOR',
-  VIEWER: 'VIEWER'
-} as const
-
-export type DocumentRole = (typeof DocumentRole)[keyof typeof DocumentRole]

@@ -28,16 +28,20 @@ export type AggregateDocumentVersion = {
 
 export type DocumentVersionAvgAggregateOutputType = {
   version: number | null
+  lastUpdateId: number | null
 }
 
 export type DocumentVersionSumAggregateOutputType = {
   version: number | null
+  lastUpdateId: bigint | null
 }
 
 export type DocumentVersionMinAggregateOutputType = {
   id: string | null
   documentId: string | null
   version: number | null
+  state: runtime.Bytes | null
+  lastUpdateId: bigint | null
   createdById: string | null
   message: string | null
   createdAt: Date | null
@@ -47,6 +51,8 @@ export type DocumentVersionMaxAggregateOutputType = {
   id: string | null
   documentId: string | null
   version: number | null
+  state: runtime.Bytes | null
+  lastUpdateId: bigint | null
   createdById: string | null
   message: string | null
   createdAt: Date | null
@@ -56,7 +62,8 @@ export type DocumentVersionCountAggregateOutputType = {
   id: number
   documentId: number
   version: number
-  content: number
+  state: number
+  lastUpdateId: number
   createdById: number
   message: number
   createdAt: number
@@ -66,16 +73,20 @@ export type DocumentVersionCountAggregateOutputType = {
 
 export type DocumentVersionAvgAggregateInputType = {
   version?: true
+  lastUpdateId?: true
 }
 
 export type DocumentVersionSumAggregateInputType = {
   version?: true
+  lastUpdateId?: true
 }
 
 export type DocumentVersionMinAggregateInputType = {
   id?: true
   documentId?: true
   version?: true
+  state?: true
+  lastUpdateId?: true
   createdById?: true
   message?: true
   createdAt?: true
@@ -85,6 +96,8 @@ export type DocumentVersionMaxAggregateInputType = {
   id?: true
   documentId?: true
   version?: true
+  state?: true
+  lastUpdateId?: true
   createdById?: true
   message?: true
   createdAt?: true
@@ -94,7 +107,8 @@ export type DocumentVersionCountAggregateInputType = {
   id?: true
   documentId?: true
   version?: true
-  content?: true
+  state?: true
+  lastUpdateId?: true
   createdById?: true
   message?: true
   createdAt?: true
@@ -191,7 +205,8 @@ export type DocumentVersionGroupByOutputType = {
   id: string
   documentId: string
   version: number
-  content: runtime.JsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint
   createdById: string
   message: string | null
   createdAt: Date
@@ -224,7 +239,8 @@ export type DocumentVersionWhereInput = {
   id?: Prisma.StringFilter<"DocumentVersion"> | string
   documentId?: Prisma.StringFilter<"DocumentVersion"> | string
   version?: Prisma.IntFilter<"DocumentVersion"> | number
-  content?: Prisma.JsonFilter<"DocumentVersion">
+  state?: Prisma.BytesFilter<"DocumentVersion"> | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFilter<"DocumentVersion"> | bigint | number
   createdById?: Prisma.StringFilter<"DocumentVersion"> | string
   message?: Prisma.StringNullableFilter<"DocumentVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DocumentVersion"> | Date | string
@@ -236,7 +252,8 @@ export type DocumentVersionOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   version?: Prisma.SortOrder
-  content?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   message?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -252,7 +269,8 @@ export type DocumentVersionWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.DocumentVersionWhereInput | Prisma.DocumentVersionWhereInput[]
   documentId?: Prisma.StringFilter<"DocumentVersion"> | string
   version?: Prisma.IntFilter<"DocumentVersion"> | number
-  content?: Prisma.JsonFilter<"DocumentVersion">
+  state?: Prisma.BytesFilter<"DocumentVersion"> | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFilter<"DocumentVersion"> | bigint | number
   createdById?: Prisma.StringFilter<"DocumentVersion"> | string
   message?: Prisma.StringNullableFilter<"DocumentVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DocumentVersion"> | Date | string
@@ -264,7 +282,8 @@ export type DocumentVersionOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   version?: Prisma.SortOrder
-  content?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   message?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -282,7 +301,8 @@ export type DocumentVersionScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"DocumentVersion"> | string
   documentId?: Prisma.StringWithAggregatesFilter<"DocumentVersion"> | string
   version?: Prisma.IntWithAggregatesFilter<"DocumentVersion"> | number
-  content?: Prisma.JsonWithAggregatesFilter<"DocumentVersion">
+  state?: Prisma.BytesWithAggregatesFilter<"DocumentVersion"> | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntWithAggregatesFilter<"DocumentVersion"> | bigint | number
   createdById?: Prisma.StringWithAggregatesFilter<"DocumentVersion"> | string
   message?: Prisma.StringNullableWithAggregatesFilter<"DocumentVersion"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DocumentVersion"> | Date | string
@@ -291,7 +311,8 @@ export type DocumentVersionScalarWhereWithAggregatesInput = {
 export type DocumentVersionCreateInput = {
   id?: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   message?: string | null
   createdAt?: Date | string
   document: Prisma.DocumentCreateNestedOneWithoutVersionsInput
@@ -302,7 +323,8 @@ export type DocumentVersionUncheckedCreateInput = {
   id?: string
   documentId: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   createdById: string
   message?: string | null
   createdAt?: Date | string
@@ -311,7 +333,8 @@ export type DocumentVersionUncheckedCreateInput = {
 export type DocumentVersionUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   document?: Prisma.DocumentUpdateOneRequiredWithoutVersionsNestedInput
@@ -322,7 +345,8 @@ export type DocumentVersionUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -332,7 +356,8 @@ export type DocumentVersionCreateManyInput = {
   id?: string
   documentId: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   createdById: string
   message?: string | null
   createdAt?: Date | string
@@ -341,7 +366,8 @@ export type DocumentVersionCreateManyInput = {
 export type DocumentVersionUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -350,7 +376,8 @@ export type DocumentVersionUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -375,7 +402,8 @@ export type DocumentVersionCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   version?: Prisma.SortOrder
-  content?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   message?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -383,12 +411,15 @@ export type DocumentVersionCountOrderByAggregateInput = {
 
 export type DocumentVersionAvgOrderByAggregateInput = {
   version?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
 }
 
 export type DocumentVersionMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   message?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -398,6 +429,8 @@ export type DocumentVersionMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   version?: Prisma.SortOrder
+  state?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdById?: Prisma.SortOrder
   message?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -405,6 +438,7 @@ export type DocumentVersionMinOrderByAggregateInput = {
 
 export type DocumentVersionSumOrderByAggregateInput = {
   version?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
 }
 
 export type DocumentVersionCreateNestedManyWithoutCreatedByInput = {
@@ -502,7 +536,8 @@ export type IntFieldUpdateOperationsInput = {
 export type DocumentVersionCreateWithoutCreatedByInput = {
   id?: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   message?: string | null
   createdAt?: Date | string
   document: Prisma.DocumentCreateNestedOneWithoutVersionsInput
@@ -512,7 +547,8 @@ export type DocumentVersionUncheckedCreateWithoutCreatedByInput = {
   id?: string
   documentId: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   message?: string | null
   createdAt?: Date | string
 }
@@ -550,7 +586,8 @@ export type DocumentVersionScalarWhereInput = {
   id?: Prisma.StringFilter<"DocumentVersion"> | string
   documentId?: Prisma.StringFilter<"DocumentVersion"> | string
   version?: Prisma.IntFilter<"DocumentVersion"> | number
-  content?: Prisma.JsonFilter<"DocumentVersion">
+  state?: Prisma.BytesFilter<"DocumentVersion"> | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFilter<"DocumentVersion"> | bigint | number
   createdById?: Prisma.StringFilter<"DocumentVersion"> | string
   message?: Prisma.StringNullableFilter<"DocumentVersion"> | string | null
   createdAt?: Prisma.DateTimeFilter<"DocumentVersion"> | Date | string
@@ -559,7 +596,8 @@ export type DocumentVersionScalarWhereInput = {
 export type DocumentVersionCreateWithoutDocumentInput = {
   id?: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   message?: string | null
   createdAt?: Date | string
   createdBy: Prisma.UserCreateNestedOneWithoutCreatedVersionsInput
@@ -568,7 +606,8 @@ export type DocumentVersionCreateWithoutDocumentInput = {
 export type DocumentVersionUncheckedCreateWithoutDocumentInput = {
   id?: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   createdById: string
   message?: string | null
   createdAt?: Date | string
@@ -604,7 +643,8 @@ export type DocumentVersionCreateManyCreatedByInput = {
   id?: string
   documentId: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   message?: string | null
   createdAt?: Date | string
 }
@@ -612,7 +652,8 @@ export type DocumentVersionCreateManyCreatedByInput = {
 export type DocumentVersionUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   document?: Prisma.DocumentUpdateOneRequiredWithoutVersionsNestedInput
@@ -622,7 +663,8 @@ export type DocumentVersionUncheckedUpdateWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -631,7 +673,8 @@ export type DocumentVersionUncheckedUpdateManyWithoutCreatedByInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -639,7 +682,8 @@ export type DocumentVersionUncheckedUpdateManyWithoutCreatedByInput = {
 export type DocumentVersionCreateManyDocumentInput = {
   id?: string
   version: number
-  content: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state: runtime.Bytes
+  lastUpdateId: bigint | number
   createdById: string
   message?: string | null
   createdAt?: Date | string
@@ -648,7 +692,8 @@ export type DocumentVersionCreateManyDocumentInput = {
 export type DocumentVersionUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdBy?: Prisma.UserUpdateOneRequiredWithoutCreatedVersionsNestedInput
@@ -657,7 +702,8 @@ export type DocumentVersionUpdateWithoutDocumentInput = {
 export type DocumentVersionUncheckedUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -666,7 +712,8 @@ export type DocumentVersionUncheckedUpdateWithoutDocumentInput = {
 export type DocumentVersionUncheckedUpdateManyWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   version?: Prisma.IntFieldUpdateOperationsInput | number
-  content?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdById?: Prisma.StringFieldUpdateOperationsInput | string
   message?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -678,7 +725,8 @@ export type DocumentVersionSelect<ExtArgs extends runtime.Types.Extensions.Inter
   id?: boolean
   documentId?: boolean
   version?: boolean
-  content?: boolean
+  state?: boolean
+  lastUpdateId?: boolean
   createdById?: boolean
   message?: boolean
   createdAt?: boolean
@@ -690,7 +738,8 @@ export type DocumentVersionSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   documentId?: boolean
   version?: boolean
-  content?: boolean
+  state?: boolean
+  lastUpdateId?: boolean
   createdById?: boolean
   message?: boolean
   createdAt?: boolean
@@ -702,7 +751,8 @@ export type DocumentVersionSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   id?: boolean
   documentId?: boolean
   version?: boolean
-  content?: boolean
+  state?: boolean
+  lastUpdateId?: boolean
   createdById?: boolean
   message?: boolean
   createdAt?: boolean
@@ -714,13 +764,14 @@ export type DocumentVersionSelectScalar = {
   id?: boolean
   documentId?: boolean
   version?: boolean
-  content?: boolean
+  state?: boolean
+  lastUpdateId?: boolean
   createdById?: boolean
   message?: boolean
   createdAt?: boolean
 }
 
-export type DocumentVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "documentId" | "version" | "content" | "createdById" | "message" | "createdAt", ExtArgs["result"]["documentVersion"]>
+export type DocumentVersionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "documentId" | "version" | "state" | "lastUpdateId" | "createdById" | "message" | "createdAt", ExtArgs["result"]["documentVersion"]>
 export type DocumentVersionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
   createdBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -744,7 +795,8 @@ export type $DocumentVersionPayload<ExtArgs extends runtime.Types.Extensions.Int
     id: string
     documentId: string
     version: number
-    content: runtime.JsonValue
+    state: runtime.Bytes
+    lastUpdateId: bigint
     createdById: string
     message: string | null
     createdAt: Date
@@ -1176,7 +1228,8 @@ export interface DocumentVersionFieldRefs {
   readonly id: Prisma.FieldRef<"DocumentVersion", 'String'>
   readonly documentId: Prisma.FieldRef<"DocumentVersion", 'String'>
   readonly version: Prisma.FieldRef<"DocumentVersion", 'Int'>
-  readonly content: Prisma.FieldRef<"DocumentVersion", 'Json'>
+  readonly state: Prisma.FieldRef<"DocumentVersion", 'Bytes'>
+  readonly lastUpdateId: Prisma.FieldRef<"DocumentVersion", 'BigInt'>
   readonly createdById: Prisma.FieldRef<"DocumentVersion", 'String'>
   readonly message: Prisma.FieldRef<"DocumentVersion", 'String'>
   readonly createdAt: Prisma.FieldRef<"DocumentVersion", 'DateTime'>

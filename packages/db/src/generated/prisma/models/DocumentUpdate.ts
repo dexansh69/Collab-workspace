@@ -27,25 +27,23 @@ export type AggregateDocumentUpdate = {
 }
 
 export type DocumentUpdateAvgAggregateOutputType = {
-  sequence: number | null
+  id: number | null
 }
 
 export type DocumentUpdateSumAggregateOutputType = {
-  sequence: bigint | null
+  id: bigint | null
 }
 
 export type DocumentUpdateMinAggregateOutputType = {
-  id: string | null
+  id: bigint | null
   documentId: string | null
-  sequence: bigint | null
   update: runtime.Bytes | null
   createdAt: Date | null
 }
 
 export type DocumentUpdateMaxAggregateOutputType = {
-  id: string | null
+  id: bigint | null
   documentId: string | null
-  sequence: bigint | null
   update: runtime.Bytes | null
   createdAt: Date | null
 }
@@ -53,7 +51,6 @@ export type DocumentUpdateMaxAggregateOutputType = {
 export type DocumentUpdateCountAggregateOutputType = {
   id: number
   documentId: number
-  sequence: number
   update: number
   createdAt: number
   _all: number
@@ -61,17 +58,16 @@ export type DocumentUpdateCountAggregateOutputType = {
 
 
 export type DocumentUpdateAvgAggregateInputType = {
-  sequence?: true
+  id?: true
 }
 
 export type DocumentUpdateSumAggregateInputType = {
-  sequence?: true
+  id?: true
 }
 
 export type DocumentUpdateMinAggregateInputType = {
   id?: true
   documentId?: true
-  sequence?: true
   update?: true
   createdAt?: true
 }
@@ -79,7 +75,6 @@ export type DocumentUpdateMinAggregateInputType = {
 export type DocumentUpdateMaxAggregateInputType = {
   id?: true
   documentId?: true
-  sequence?: true
   update?: true
   createdAt?: true
 }
@@ -87,7 +82,6 @@ export type DocumentUpdateMaxAggregateInputType = {
 export type DocumentUpdateCountAggregateInputType = {
   id?: true
   documentId?: true
-  sequence?: true
   update?: true
   createdAt?: true
   _all?: true
@@ -180,9 +174,8 @@ export type DocumentUpdateGroupByArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 export type DocumentUpdateGroupByOutputType = {
-  id: string
+  id: bigint
   documentId: string
-  sequence: bigint
   update: runtime.Bytes
   createdAt: Date
   _count: DocumentUpdateCountAggregateOutputType | null
@@ -211,9 +204,8 @@ export type DocumentUpdateWhereInput = {
   AND?: Prisma.DocumentUpdateWhereInput | Prisma.DocumentUpdateWhereInput[]
   OR?: Prisma.DocumentUpdateWhereInput[]
   NOT?: Prisma.DocumentUpdateWhereInput | Prisma.DocumentUpdateWhereInput[]
-  id?: Prisma.StringFilter<"DocumentUpdate"> | string
+  id?: Prisma.BigIntFilter<"DocumentUpdate"> | bigint | number
   documentId?: Prisma.StringFilter<"DocumentUpdate"> | string
-  sequence?: Prisma.BigIntFilter<"DocumentUpdate"> | bigint | number
   update?: Prisma.BytesFilter<"DocumentUpdate"> | runtime.Bytes
   createdAt?: Prisma.DateTimeFilter<"DocumentUpdate"> | Date | string
   document?: Prisma.XOR<Prisma.DocumentScalarRelationFilter, Prisma.DocumentWhereInput>
@@ -222,29 +214,25 @@ export type DocumentUpdateWhereInput = {
 export type DocumentUpdateOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
-  sequence?: Prisma.SortOrder
   update?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   document?: Prisma.DocumentOrderByWithRelationInput
 }
 
 export type DocumentUpdateWhereUniqueInput = Prisma.AtLeast<{
-  id?: string
-  documentId_sequence?: Prisma.DocumentUpdateDocumentIdSequenceCompoundUniqueInput
+  id?: bigint | number
   AND?: Prisma.DocumentUpdateWhereInput | Prisma.DocumentUpdateWhereInput[]
   OR?: Prisma.DocumentUpdateWhereInput[]
   NOT?: Prisma.DocumentUpdateWhereInput | Prisma.DocumentUpdateWhereInput[]
   documentId?: Prisma.StringFilter<"DocumentUpdate"> | string
-  sequence?: Prisma.BigIntFilter<"DocumentUpdate"> | bigint | number
   update?: Prisma.BytesFilter<"DocumentUpdate"> | runtime.Bytes
   createdAt?: Prisma.DateTimeFilter<"DocumentUpdate"> | Date | string
   document?: Prisma.XOR<Prisma.DocumentScalarRelationFilter, Prisma.DocumentWhereInput>
-}, "id" | "documentId_sequence">
+}, "id">
 
 export type DocumentUpdateOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
-  sequence?: Prisma.SortOrder
   update?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.DocumentUpdateCountOrderByAggregateInput
@@ -258,64 +246,56 @@ export type DocumentUpdateScalarWhereWithAggregatesInput = {
   AND?: Prisma.DocumentUpdateScalarWhereWithAggregatesInput | Prisma.DocumentUpdateScalarWhereWithAggregatesInput[]
   OR?: Prisma.DocumentUpdateScalarWhereWithAggregatesInput[]
   NOT?: Prisma.DocumentUpdateScalarWhereWithAggregatesInput | Prisma.DocumentUpdateScalarWhereWithAggregatesInput[]
-  id?: Prisma.StringWithAggregatesFilter<"DocumentUpdate"> | string
+  id?: Prisma.BigIntWithAggregatesFilter<"DocumentUpdate"> | bigint | number
   documentId?: Prisma.StringWithAggregatesFilter<"DocumentUpdate"> | string
-  sequence?: Prisma.BigIntWithAggregatesFilter<"DocumentUpdate"> | bigint | number
   update?: Prisma.BytesWithAggregatesFilter<"DocumentUpdate"> | runtime.Bytes
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DocumentUpdate"> | Date | string
 }
 
 export type DocumentUpdateCreateInput = {
-  id?: string
-  sequence: bigint | number
+  id?: bigint | number
   update: runtime.Bytes
   createdAt?: Date | string
   document: Prisma.DocumentCreateNestedOneWithoutUpdatesInput
 }
 
 export type DocumentUpdateUncheckedCreateInput = {
-  id?: string
+  id?: bigint | number
   documentId: string
-  sequence: bigint | number
   update: runtime.Bytes
   createdAt?: Date | string
 }
 
 export type DocumentUpdateUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   update?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   document?: Prisma.DocumentUpdateOneRequiredWithoutUpdatesNestedInput
 }
 
 export type DocumentUpdateUncheckedUpdateInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
-  sequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   update?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DocumentUpdateCreateManyInput = {
-  id?: string
+  id?: bigint | number
   documentId: string
-  sequence: bigint | number
   update: runtime.Bytes
   createdAt?: Date | string
 }
 
 export type DocumentUpdateUpdateManyMutationInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   update?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DocumentUpdateUncheckedUpdateManyInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
-  sequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   update?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -330,27 +310,20 @@ export type DocumentUpdateOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type DocumentUpdateDocumentIdSequenceCompoundUniqueInput = {
-  documentId: string
-  sequence: bigint | number
-}
-
 export type DocumentUpdateCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
-  sequence?: Prisma.SortOrder
   update?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type DocumentUpdateAvgOrderByAggregateInput = {
-  sequence?: Prisma.SortOrder
+  id?: Prisma.SortOrder
 }
 
 export type DocumentUpdateMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
-  sequence?: Prisma.SortOrder
   update?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
@@ -358,13 +331,12 @@ export type DocumentUpdateMaxOrderByAggregateInput = {
 export type DocumentUpdateMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
-  sequence?: Prisma.SortOrder
   update?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type DocumentUpdateSumOrderByAggregateInput = {
-  sequence?: Prisma.SortOrder
+  id?: Prisma.SortOrder
 }
 
 export type DocumentUpdateCreateNestedManyWithoutDocumentInput = {
@@ -422,15 +394,13 @@ export type BytesFieldUpdateOperationsInput = {
 }
 
 export type DocumentUpdateCreateWithoutDocumentInput = {
-  id?: string
-  sequence: bigint | number
+  id?: bigint | number
   update: runtime.Bytes
   createdAt?: Date | string
 }
 
 export type DocumentUpdateUncheckedCreateWithoutDocumentInput = {
-  id?: string
-  sequence: bigint | number
+  id?: bigint | number
   update: runtime.Bytes
   createdAt?: Date | string
 }
@@ -465,37 +435,32 @@ export type DocumentUpdateScalarWhereInput = {
   AND?: Prisma.DocumentUpdateScalarWhereInput | Prisma.DocumentUpdateScalarWhereInput[]
   OR?: Prisma.DocumentUpdateScalarWhereInput[]
   NOT?: Prisma.DocumentUpdateScalarWhereInput | Prisma.DocumentUpdateScalarWhereInput[]
-  id?: Prisma.StringFilter<"DocumentUpdate"> | string
+  id?: Prisma.BigIntFilter<"DocumentUpdate"> | bigint | number
   documentId?: Prisma.StringFilter<"DocumentUpdate"> | string
-  sequence?: Prisma.BigIntFilter<"DocumentUpdate"> | bigint | number
   update?: Prisma.BytesFilter<"DocumentUpdate"> | runtime.Bytes
   createdAt?: Prisma.DateTimeFilter<"DocumentUpdate"> | Date | string
 }
 
 export type DocumentUpdateCreateManyDocumentInput = {
-  id?: string
-  sequence: bigint | number
+  id?: bigint | number
   update: runtime.Bytes
   createdAt?: Date | string
 }
 
 export type DocumentUpdateUpdateWithoutDocumentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   update?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DocumentUpdateUncheckedUpdateWithoutDocumentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   update?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DocumentUpdateUncheckedUpdateManyWithoutDocumentInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  sequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  id?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   update?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -505,7 +470,6 @@ export type DocumentUpdateUncheckedUpdateManyWithoutDocumentInput = {
 export type DocumentUpdateSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   documentId?: boolean
-  sequence?: boolean
   update?: boolean
   createdAt?: boolean
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
@@ -514,7 +478,6 @@ export type DocumentUpdateSelect<ExtArgs extends runtime.Types.Extensions.Intern
 export type DocumentUpdateSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   documentId?: boolean
-  sequence?: boolean
   update?: boolean
   createdAt?: boolean
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
@@ -523,7 +486,6 @@ export type DocumentUpdateSelectCreateManyAndReturn<ExtArgs extends runtime.Type
 export type DocumentUpdateSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   documentId?: boolean
-  sequence?: boolean
   update?: boolean
   createdAt?: boolean
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
@@ -532,12 +494,11 @@ export type DocumentUpdateSelectUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type DocumentUpdateSelectScalar = {
   id?: boolean
   documentId?: boolean
-  sequence?: boolean
   update?: boolean
   createdAt?: boolean
 }
 
-export type DocumentUpdateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "documentId" | "sequence" | "update" | "createdAt", ExtArgs["result"]["documentUpdate"]>
+export type DocumentUpdateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "documentId" | "update" | "createdAt", ExtArgs["result"]["documentUpdate"]>
 export type DocumentUpdateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
 }
@@ -554,9 +515,8 @@ export type $DocumentUpdatePayload<ExtArgs extends runtime.Types.Extensions.Inte
     document: Prisma.$DocumentPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
-    id: string
+    id: bigint
     documentId: string
-    sequence: bigint
     update: runtime.Bytes
     createdAt: Date
   }, ExtArgs["result"]["documentUpdate"]>
@@ -983,9 +943,8 @@ export interface Prisma__DocumentUpdateClient<T, Null = never, ExtArgs extends r
  * Fields of the DocumentUpdate model
  */
 export interface DocumentUpdateFieldRefs {
-  readonly id: Prisma.FieldRef<"DocumentUpdate", 'String'>
+  readonly id: Prisma.FieldRef<"DocumentUpdate", 'BigInt'>
   readonly documentId: Prisma.FieldRef<"DocumentUpdate", 'String'>
-  readonly sequence: Prisma.FieldRef<"DocumentUpdate", 'BigInt'>
   readonly update: Prisma.FieldRef<"DocumentUpdate", 'Bytes'>
   readonly createdAt: Prisma.FieldRef<"DocumentUpdate", 'DateTime'>
 }

@@ -29,7 +29,6 @@ export type UserMinAggregateOutputType = {
   username: string | null
   email: string | null
   passwordHash: string | null
-  emailVerifiedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -39,7 +38,6 @@ export type UserMaxAggregateOutputType = {
   username: string | null
   email: string | null
   passwordHash: string | null
-  emailVerifiedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -49,7 +47,6 @@ export type UserCountAggregateOutputType = {
   username: number
   email: number
   passwordHash: number
-  emailVerifiedAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -61,7 +58,6 @@ export type UserMinAggregateInputType = {
   username?: true
   email?: true
   passwordHash?: true
-  emailVerifiedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -71,7 +67,6 @@ export type UserMaxAggregateInputType = {
   username?: true
   email?: true
   passwordHash?: true
-  emailVerifiedAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -81,7 +76,6 @@ export type UserCountAggregateInputType = {
   username?: true
   email?: true
   passwordHash?: true
-  emailVerifiedAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -161,10 +155,9 @@ export type UserGroupByArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
 
 export type UserGroupByOutputType = {
   id: string
-  username: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -192,14 +185,12 @@ export type UserWhereInput = {
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   id?: Prisma.StringFilter<"User"> | string
-  username?: Prisma.StringNullableFilter<"User"> | string | null
+  username?: Prisma.StringFilter<"User"> | string
   email?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
-  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
-  documentMemberships?: Prisma.DocumentMemberListRelationFilter
   comments?: Prisma.CommentListRelationFilter
   createdWorkspaces?: Prisma.WorkspaceListRelationFilter
   createdDocuments?: Prisma.DocumentListRelationFilter
@@ -208,14 +199,12 @@ export type UserWhereInput = {
 
 export type UserOrderByWithRelationInput = {
   id?: Prisma.SortOrder
-  username?: Prisma.SortOrderInput | Prisma.SortOrder
+  username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
-  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   workspaceMemberships?: Prisma.WorkspaceMemberOrderByRelationAggregateInput
-  documentMemberships?: Prisma.DocumentMemberOrderByRelationAggregateInput
   comments?: Prisma.CommentOrderByRelationAggregateInput
   createdWorkspaces?: Prisma.WorkspaceOrderByRelationAggregateInput
   createdDocuments?: Prisma.DocumentOrderByRelationAggregateInput
@@ -228,13 +217,11 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
   OR?: Prisma.UserWhereInput[]
   NOT?: Prisma.UserWhereInput | Prisma.UserWhereInput[]
-  username?: Prisma.StringNullableFilter<"User"> | string | null
+  username?: Prisma.StringFilter<"User"> | string
   passwordHash?: Prisma.StringFilter<"User"> | string
-  emailVerifiedAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberListRelationFilter
-  documentMemberships?: Prisma.DocumentMemberListRelationFilter
   comments?: Prisma.CommentListRelationFilter
   createdWorkspaces?: Prisma.WorkspaceListRelationFilter
   createdDocuments?: Prisma.DocumentListRelationFilter
@@ -243,10 +230,9 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
 
 export type UserOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
-  username?: Prisma.SortOrderInput | Prisma.SortOrder
+  username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
-  emailVerifiedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -259,24 +245,21 @@ export type UserScalarWhereWithAggregatesInput = {
   OR?: Prisma.UserScalarWhereWithAggregatesInput[]
   NOT?: Prisma.UserScalarWhereWithAggregatesInput | Prisma.UserScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"User"> | string
-  username?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  username?: Prisma.StringWithAggregatesFilter<"User"> | string
   email?: Prisma.StringWithAggregatesFilter<"User"> | string
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
-  emailVerifiedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
 
 export type UserCreateInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatedByInput
   createdDocuments?: Prisma.DocumentCreateNestedManyWithoutCreatedByInput
@@ -285,14 +268,12 @@ export type UserCreateInput = {
 
 export type UserUncheckedCreateInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatedByInput
   createdDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -301,14 +282,12 @@ export type UserUncheckedCreateInput = {
 
 export type UserUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUpdateManyWithoutCreatedByNestedInput
   createdDocuments?: Prisma.DocumentUpdateManyWithoutCreatedByNestedInput
@@ -317,14 +296,12 @@ export type UserUpdateInput = {
 
 export type UserUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -333,30 +310,27 @@ export type UserUncheckedUpdateInput = {
 
 export type UserCreateManyInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type UserUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UserUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -366,7 +340,6 @@ export type UserCountOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
-  emailVerifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -376,7 +349,6 @@ export type UserMaxOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
-  emailVerifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -386,7 +358,6 @@ export type UserMinOrderByAggregateInput = {
   username?: Prisma.SortOrder
   email?: Prisma.SortOrder
   passwordHash?: Prisma.SortOrder
-  emailVerifiedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -398,14 +369,6 @@ export type UserScalarRelationFilter = {
 
 export type StringFieldUpdateOperationsInput = {
   set?: string
-}
-
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -454,20 +417,6 @@ export type UserUpdateOneRequiredWithoutCreatedDocumentsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutCreatedDocumentsInput, Prisma.UserUpdateWithoutCreatedDocumentsInput>, Prisma.UserUncheckedUpdateWithoutCreatedDocumentsInput>
 }
 
-export type UserCreateNestedOneWithoutDocumentMembershipsInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutDocumentMembershipsInput, Prisma.UserUncheckedCreateWithoutDocumentMembershipsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDocumentMembershipsInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
-export type UserUpdateOneRequiredWithoutDocumentMembershipsNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutDocumentMembershipsInput, Prisma.UserUncheckedCreateWithoutDocumentMembershipsInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutDocumentMembershipsInput
-  upsert?: Prisma.UserUpsertWithoutDocumentMembershipsInput
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutDocumentMembershipsInput, Prisma.UserUpdateWithoutDocumentMembershipsInput>, Prisma.UserUncheckedUpdateWithoutDocumentMembershipsInput>
-}
-
 export type UserCreateNestedOneWithoutCreatedVersionsInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutCreatedVersionsInput, Prisma.UserUncheckedCreateWithoutCreatedVersionsInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutCreatedVersionsInput
@@ -498,14 +447,12 @@ export type UserUpdateOneRequiredWithoutCommentsNestedInput = {
 
 export type UserCreateWithoutCreatedWorkspacesInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   createdDocuments?: Prisma.DocumentCreateNestedManyWithoutCreatedByInput
   createdVersions?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
@@ -513,14 +460,12 @@ export type UserCreateWithoutCreatedWorkspacesInput = {
 
 export type UserUncheckedCreateWithoutCreatedWorkspacesInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   createdDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutCreatedByInput
   createdVersions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -544,14 +489,12 @@ export type UserUpdateToOneWithWhereWithoutCreatedWorkspacesInput = {
 
 export type UserUpdateWithoutCreatedWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   createdDocuments?: Prisma.DocumentUpdateManyWithoutCreatedByNestedInput
   createdVersions?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
@@ -559,14 +502,12 @@ export type UserUpdateWithoutCreatedWorkspacesInput = {
 
 export type UserUncheckedUpdateWithoutCreatedWorkspacesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   createdDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdVersions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -574,13 +515,11 @@ export type UserUncheckedUpdateWithoutCreatedWorkspacesInput = {
 
 export type UserCreateWithoutWorkspaceMembershipsInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  documentMemberships?: Prisma.DocumentMemberCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatedByInput
   createdDocuments?: Prisma.DocumentCreateNestedManyWithoutCreatedByInput
@@ -589,13 +528,11 @@ export type UserCreateWithoutWorkspaceMembershipsInput = {
 
 export type UserUncheckedCreateWithoutWorkspaceMembershipsInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
-  documentMemberships?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatedByInput
   createdDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -620,13 +557,11 @@ export type UserUpdateToOneWithWhereWithoutWorkspaceMembershipsInput = {
 
 export type UserUpdateWithoutWorkspaceMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  documentMemberships?: Prisma.DocumentMemberUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUpdateManyWithoutCreatedByNestedInput
   createdDocuments?: Prisma.DocumentUpdateManyWithoutCreatedByNestedInput
@@ -635,13 +570,11 @@ export type UserUpdateWithoutWorkspaceMembershipsInput = {
 
 export type UserUncheckedUpdateWithoutWorkspaceMembershipsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  documentMemberships?: Prisma.DocumentMemberUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -650,14 +583,12 @@ export type UserUncheckedUpdateWithoutWorkspaceMembershipsInput = {
 
 export type UserCreateWithoutCreatedDocumentsInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatedByInput
   createdVersions?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
@@ -665,14 +596,12 @@ export type UserCreateWithoutCreatedDocumentsInput = {
 
 export type UserUncheckedCreateWithoutCreatedDocumentsInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatedByInput
   createdVersions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -696,14 +625,12 @@ export type UserUpdateToOneWithWhereWithoutCreatedDocumentsInput = {
 
 export type UserUpdateWithoutCreatedDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUpdateManyWithoutCreatedByNestedInput
   createdVersions?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
@@ -711,105 +638,25 @@ export type UserUpdateWithoutCreatedDocumentsInput = {
 
 export type UserUncheckedUpdateWithoutCreatedDocumentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedUpdateManyWithoutUserNestedInput
-  comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
-  createdWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatedByNestedInput
-  createdVersions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
-}
-
-export type UserCreateWithoutDocumentMembershipsInput = {
-  id?: string
-  username?: string | null
-  email: string
-  passwordHash: string
-  emailVerifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
-  comments?: Prisma.CommentCreateNestedManyWithoutUserInput
-  createdWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatedByInput
-  createdDocuments?: Prisma.DocumentCreateNestedManyWithoutCreatedByInput
-  createdVersions?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
-}
-
-export type UserUncheckedCreateWithoutDocumentMembershipsInput = {
-  id?: string
-  username?: string | null
-  email: string
-  passwordHash: string
-  emailVerifiedAt?: Date | string | null
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
-  createdWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatedByInput
-  createdDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutCreatedByInput
-  createdVersions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
-}
-
-export type UserCreateOrConnectWithoutDocumentMembershipsInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentMembershipsInput, Prisma.UserUncheckedCreateWithoutDocumentMembershipsInput>
-}
-
-export type UserUpsertWithoutDocumentMembershipsInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutDocumentMembershipsInput, Prisma.UserUncheckedUpdateWithoutDocumentMembershipsInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutDocumentMembershipsInput, Prisma.UserUncheckedCreateWithoutDocumentMembershipsInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutDocumentMembershipsInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutDocumentMembershipsInput, Prisma.UserUncheckedUpdateWithoutDocumentMembershipsInput>
-}
-
-export type UserUpdateWithoutDocumentMembershipsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
-  comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
-  createdWorkspaces?: Prisma.WorkspaceUpdateManyWithoutCreatedByNestedInput
-  createdDocuments?: Prisma.DocumentUpdateManyWithoutCreatedByNestedInput
-  createdVersions?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
-}
-
-export type UserUncheckedUpdateWithoutDocumentMembershipsInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatedByNestedInput
-  createdDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdVersions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
 }
 
 export type UserCreateWithoutCreatedVersionsInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatedByInput
   createdDocuments?: Prisma.DocumentCreateNestedManyWithoutCreatedByInput
@@ -817,14 +664,12 @@ export type UserCreateWithoutCreatedVersionsInput = {
 
 export type UserUncheckedCreateWithoutCreatedVersionsInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutUserInput
   comments?: Prisma.CommentUncheckedCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatedByInput
   createdDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutCreatedByInput
@@ -848,14 +693,12 @@ export type UserUpdateToOneWithWhereWithoutCreatedVersionsInput = {
 
 export type UserUpdateWithoutCreatedVersionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUpdateManyWithoutCreatedByNestedInput
   createdDocuments?: Prisma.DocumentUpdateManyWithoutCreatedByNestedInput
@@ -863,14 +706,12 @@ export type UserUpdateWithoutCreatedVersionsInput = {
 
 export type UserUncheckedUpdateWithoutCreatedVersionsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedUpdateManyWithoutUserNestedInput
   comments?: Prisma.CommentUncheckedUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -878,14 +719,12 @@ export type UserUncheckedUpdateWithoutCreatedVersionsInput = {
 
 export type UserCreateWithoutCommentsInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceCreateNestedManyWithoutCreatedByInput
   createdDocuments?: Prisma.DocumentCreateNestedManyWithoutCreatedByInput
   createdVersions?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
@@ -893,14 +732,12 @@ export type UserCreateWithoutCommentsInput = {
 
 export type UserUncheckedCreateWithoutCommentsInput = {
   id?: string
-  username?: string | null
+  username: string
   email: string
   passwordHash: string
-  emailVerifiedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedCreateNestedManyWithoutUserInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedCreateNestedManyWithoutUserInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedCreateNestedManyWithoutCreatedByInput
   createdDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutCreatedByInput
   createdVersions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -924,14 +761,12 @@ export type UserUpdateToOneWithWhereWithoutCommentsInput = {
 
 export type UserUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUpdateManyWithoutCreatedByNestedInput
   createdDocuments?: Prisma.DocumentUpdateManyWithoutCreatedByNestedInput
   createdVersions?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
@@ -939,14 +774,12 @@ export type UserUpdateWithoutCommentsInput = {
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  username?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  emailVerifiedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   workspaceMemberships?: Prisma.WorkspaceMemberUncheckedUpdateManyWithoutUserNestedInput
-  documentMemberships?: Prisma.DocumentMemberUncheckedUpdateManyWithoutUserNestedInput
   createdWorkspaces?: Prisma.WorkspaceUncheckedUpdateManyWithoutCreatedByNestedInput
   createdDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdVersions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -959,7 +792,6 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
 
 export type UserCountOutputType = {
   workspaceMemberships: number
-  documentMemberships: number
   comments: number
   createdWorkspaces: number
   createdDocuments: number
@@ -968,7 +800,6 @@ export type UserCountOutputType = {
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspaceMemberships?: boolean | UserCountOutputTypeCountWorkspaceMembershipsArgs
-  documentMemberships?: boolean | UserCountOutputTypeCountDocumentMembershipsArgs
   comments?: boolean | UserCountOutputTypeCountCommentsArgs
   createdWorkspaces?: boolean | UserCountOutputTypeCountCreatedWorkspacesArgs
   createdDocuments?: boolean | UserCountOutputTypeCountCreatedDocumentsArgs
@@ -990,13 +821,6 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type UserCountOutputTypeCountWorkspaceMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.WorkspaceMemberWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
-export type UserCountOutputTypeCountDocumentMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.DocumentMemberWhereInput
 }
 
 /**
@@ -1033,11 +857,9 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   username?: boolean
   email?: boolean
   passwordHash?: boolean
-  emailVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   workspaceMemberships?: boolean | Prisma.User$workspaceMembershipsArgs<ExtArgs>
-  documentMemberships?: boolean | Prisma.User$documentMembershipsArgs<ExtArgs>
   comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
   createdWorkspaces?: boolean | Prisma.User$createdWorkspacesArgs<ExtArgs>
   createdDocuments?: boolean | Prisma.User$createdDocumentsArgs<ExtArgs>
@@ -1050,7 +872,6 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   username?: boolean
   email?: boolean
   passwordHash?: boolean
-  emailVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1060,7 +881,6 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   username?: boolean
   email?: boolean
   passwordHash?: boolean
-  emailVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1070,15 +890,13 @@ export type UserSelectScalar = {
   username?: boolean
   email?: boolean
   passwordHash?: boolean
-  emailVerifiedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "passwordHash" | "emailVerifiedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "username" | "email" | "passwordHash" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   workspaceMemberships?: boolean | Prisma.User$workspaceMembershipsArgs<ExtArgs>
-  documentMemberships?: boolean | Prisma.User$documentMembershipsArgs<ExtArgs>
   comments?: boolean | Prisma.User$commentsArgs<ExtArgs>
   createdWorkspaces?: boolean | Prisma.User$createdWorkspacesArgs<ExtArgs>
   createdDocuments?: boolean | Prisma.User$createdDocumentsArgs<ExtArgs>
@@ -1092,7 +910,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   name: "User"
   objects: {
     workspaceMemberships: Prisma.$WorkspaceMemberPayload<ExtArgs>[]
-    documentMemberships: Prisma.$DocumentMemberPayload<ExtArgs>[]
     comments: Prisma.$CommentPayload<ExtArgs>[]
     createdWorkspaces: Prisma.$WorkspacePayload<ExtArgs>[]
     createdDocuments: Prisma.$DocumentPayload<ExtArgs>[]
@@ -1100,10 +917,9 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
-    username: string | null
+    username: string
     email: string
     passwordHash: string
-    emailVerifiedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1501,7 +1317,6 @@ readonly fields: UserFieldRefs;
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   workspaceMemberships<T extends Prisma.User$workspaceMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$workspaceMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspaceMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  documentMemberships<T extends Prisma.User$documentMembershipsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$documentMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentMemberPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   comments<T extends Prisma.User$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdWorkspaces<T extends Prisma.User$createdWorkspacesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdWorkspacesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkspacePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdDocuments<T extends Prisma.User$createdDocumentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdDocumentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DocumentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1539,7 +1354,6 @@ export interface UserFieldRefs {
   readonly username: Prisma.FieldRef<"User", 'String'>
   readonly email: Prisma.FieldRef<"User", 'String'>
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
-  readonly emailVerifiedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -1956,30 +1770,6 @@ export type User$workspaceMembershipsArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   distinct?: Prisma.WorkspaceMemberScalarFieldEnum | Prisma.WorkspaceMemberScalarFieldEnum[]
-}
-
-/**
- * User.documentMemberships
- */
-export type User$documentMembershipsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DocumentMember
-   */
-  select?: Prisma.DocumentMemberSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the DocumentMember
-   */
-  omit?: Prisma.DocumentMemberOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.DocumentMemberInclude<ExtArgs> | null
-  where?: Prisma.DocumentMemberWhereInput
-  orderBy?: Prisma.DocumentMemberOrderByWithRelationInput | Prisma.DocumentMemberOrderByWithRelationInput[]
-  cursor?: Prisma.DocumentMemberWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.DocumentMemberScalarFieldEnum | Prisma.DocumentMemberScalarFieldEnum[]
 }
 
 /**

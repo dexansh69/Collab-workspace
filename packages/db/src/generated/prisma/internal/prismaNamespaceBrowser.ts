@@ -56,7 +56,6 @@ export const ModelName = {
   WorkspaceMember: 'WorkspaceMember',
   Folder: 'Folder',
   Document: 'Document',
-  DocumentMember: 'DocumentMember',
   DocumentUpdate: 'DocumentUpdate',
   DocumentSnapshot: 'DocumentSnapshot',
   DocumentVersion: 'DocumentVersion',
@@ -84,7 +83,6 @@ export const UserScalarFieldEnum = {
   username: 'username',
   email: 'email',
   passwordHash: 'passwordHash',
-  emailVerifiedAt: 'emailVerifiedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -140,21 +138,9 @@ export const DocumentScalarFieldEnum = {
 export type DocumentScalarFieldEnum = (typeof DocumentScalarFieldEnum)[keyof typeof DocumentScalarFieldEnum]
 
 
-export const DocumentMemberScalarFieldEnum = {
-  id: 'id',
-  documentId: 'documentId',
-  userId: 'userId',
-  role: 'role',
-  createdAt: 'createdAt'
-} as const
-
-export type DocumentMemberScalarFieldEnum = (typeof DocumentMemberScalarFieldEnum)[keyof typeof DocumentMemberScalarFieldEnum]
-
-
 export const DocumentUpdateScalarFieldEnum = {
   id: 'id',
   documentId: 'documentId',
-  sequence: 'sequence',
   update: 'update',
   createdAt: 'createdAt'
 } as const
@@ -166,7 +152,7 @@ export const DocumentSnapshotScalarFieldEnum = {
   id: 'id',
   documentId: 'documentId',
   state: 'state',
-  lastIncludedSequence: 'lastIncludedSequence',
+  lastUpdateId: 'lastUpdateId',
   createdAt: 'createdAt'
 } as const
 
@@ -177,7 +163,8 @@ export const DocumentVersionScalarFieldEnum = {
   id: 'id',
   documentId: 'documentId',
   version: 'version',
-  content: 'content',
+  state: 'state',
+  lastUpdateId: 'lastUpdateId',
   createdById: 'createdById',
   message: 'message',
   createdAt: 'createdAt'
@@ -208,13 +195,6 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const JsonNullValueInput = {
-  JsonNull: JsonNull
-} as const
-
-export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
-
-
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -229,13 +209,4 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
-
-
-export const JsonNullValueFilter = {
-  DbNull: DbNull,
-  JsonNull: JsonNull,
-  AnyNull: AnyNull
-} as const
-
-export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

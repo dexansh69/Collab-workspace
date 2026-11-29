@@ -27,18 +27,18 @@ export type AggregateDocumentSnapshot = {
 }
 
 export type DocumentSnapshotAvgAggregateOutputType = {
-  lastIncludedSequence: number | null
+  lastUpdateId: number | null
 }
 
 export type DocumentSnapshotSumAggregateOutputType = {
-  lastIncludedSequence: bigint | null
+  lastUpdateId: bigint | null
 }
 
 export type DocumentSnapshotMinAggregateOutputType = {
   id: string | null
   documentId: string | null
   state: runtime.Bytes | null
-  lastIncludedSequence: bigint | null
+  lastUpdateId: bigint | null
   createdAt: Date | null
 }
 
@@ -46,7 +46,7 @@ export type DocumentSnapshotMaxAggregateOutputType = {
   id: string | null
   documentId: string | null
   state: runtime.Bytes | null
-  lastIncludedSequence: bigint | null
+  lastUpdateId: bigint | null
   createdAt: Date | null
 }
 
@@ -54,25 +54,25 @@ export type DocumentSnapshotCountAggregateOutputType = {
   id: number
   documentId: number
   state: number
-  lastIncludedSequence: number
+  lastUpdateId: number
   createdAt: number
   _all: number
 }
 
 
 export type DocumentSnapshotAvgAggregateInputType = {
-  lastIncludedSequence?: true
+  lastUpdateId?: true
 }
 
 export type DocumentSnapshotSumAggregateInputType = {
-  lastIncludedSequence?: true
+  lastUpdateId?: true
 }
 
 export type DocumentSnapshotMinAggregateInputType = {
   id?: true
   documentId?: true
   state?: true
-  lastIncludedSequence?: true
+  lastUpdateId?: true
   createdAt?: true
 }
 
@@ -80,7 +80,7 @@ export type DocumentSnapshotMaxAggregateInputType = {
   id?: true
   documentId?: true
   state?: true
-  lastIncludedSequence?: true
+  lastUpdateId?: true
   createdAt?: true
 }
 
@@ -88,7 +88,7 @@ export type DocumentSnapshotCountAggregateInputType = {
   id?: true
   documentId?: true
   state?: true
-  lastIncludedSequence?: true
+  lastUpdateId?: true
   createdAt?: true
   _all?: true
 }
@@ -183,7 +183,7 @@ export type DocumentSnapshotGroupByOutputType = {
   id: string
   documentId: string
   state: runtime.Bytes
-  lastIncludedSequence: bigint
+  lastUpdateId: bigint
   createdAt: Date
   _count: DocumentSnapshotCountAggregateOutputType | null
   _avg: DocumentSnapshotAvgAggregateOutputType | null
@@ -214,7 +214,7 @@ export type DocumentSnapshotWhereInput = {
   id?: Prisma.StringFilter<"DocumentSnapshot"> | string
   documentId?: Prisma.StringFilter<"DocumentSnapshot"> | string
   state?: Prisma.BytesFilter<"DocumentSnapshot"> | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFilter<"DocumentSnapshot"> | bigint | number
+  lastUpdateId?: Prisma.BigIntFilter<"DocumentSnapshot"> | bigint | number
   createdAt?: Prisma.DateTimeFilter<"DocumentSnapshot"> | Date | string
   document?: Prisma.XOR<Prisma.DocumentScalarRelationFilter, Prisma.DocumentWhereInput>
 }
@@ -223,7 +223,7 @@ export type DocumentSnapshotOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   state?: Prisma.SortOrder
-  lastIncludedSequence?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   document?: Prisma.DocumentOrderByWithRelationInput
 }
@@ -235,7 +235,7 @@ export type DocumentSnapshotWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.DocumentSnapshotWhereInput | Prisma.DocumentSnapshotWhereInput[]
   documentId?: Prisma.StringFilter<"DocumentSnapshot"> | string
   state?: Prisma.BytesFilter<"DocumentSnapshot"> | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFilter<"DocumentSnapshot"> | bigint | number
+  lastUpdateId?: Prisma.BigIntFilter<"DocumentSnapshot"> | bigint | number
   createdAt?: Prisma.DateTimeFilter<"DocumentSnapshot"> | Date | string
   document?: Prisma.XOR<Prisma.DocumentScalarRelationFilter, Prisma.DocumentWhereInput>
 }, "id">
@@ -244,7 +244,7 @@ export type DocumentSnapshotOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   state?: Prisma.SortOrder
-  lastIncludedSequence?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   _count?: Prisma.DocumentSnapshotCountOrderByAggregateInput
   _avg?: Prisma.DocumentSnapshotAvgOrderByAggregateInput
@@ -260,14 +260,14 @@ export type DocumentSnapshotScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"DocumentSnapshot"> | string
   documentId?: Prisma.StringWithAggregatesFilter<"DocumentSnapshot"> | string
   state?: Prisma.BytesWithAggregatesFilter<"DocumentSnapshot"> | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntWithAggregatesFilter<"DocumentSnapshot"> | bigint | number
+  lastUpdateId?: Prisma.BigIntWithAggregatesFilter<"DocumentSnapshot"> | bigint | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"DocumentSnapshot"> | Date | string
 }
 
 export type DocumentSnapshotCreateInput = {
   id?: string
   state: runtime.Bytes
-  lastIncludedSequence: bigint | number
+  lastUpdateId: bigint | number
   createdAt?: Date | string
   document: Prisma.DocumentCreateNestedOneWithoutSnapshotsInput
 }
@@ -276,14 +276,14 @@ export type DocumentSnapshotUncheckedCreateInput = {
   id?: string
   documentId: string
   state: runtime.Bytes
-  lastIncludedSequence: bigint | number
+  lastUpdateId: bigint | number
   createdAt?: Date | string
 }
 
 export type DocumentSnapshotUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   document?: Prisma.DocumentUpdateOneRequiredWithoutSnapshotsNestedInput
 }
@@ -292,7 +292,7 @@ export type DocumentSnapshotUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -300,14 +300,14 @@ export type DocumentSnapshotCreateManyInput = {
   id?: string
   documentId: string
   state: runtime.Bytes
-  lastIncludedSequence: bigint | number
+  lastUpdateId: bigint | number
   createdAt?: Date | string
 }
 
 export type DocumentSnapshotUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -315,7 +315,7 @@ export type DocumentSnapshotUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   documentId?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -333,19 +333,19 @@ export type DocumentSnapshotCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   state?: Prisma.SortOrder
-  lastIncludedSequence?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type DocumentSnapshotAvgOrderByAggregateInput = {
-  lastIncludedSequence?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
 }
 
 export type DocumentSnapshotMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   state?: Prisma.SortOrder
-  lastIncludedSequence?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
@@ -353,12 +353,12 @@ export type DocumentSnapshotMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   documentId?: Prisma.SortOrder
   state?: Prisma.SortOrder
-  lastIncludedSequence?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
 }
 
 export type DocumentSnapshotSumOrderByAggregateInput = {
-  lastIncludedSequence?: Prisma.SortOrder
+  lastUpdateId?: Prisma.SortOrder
 }
 
 export type DocumentSnapshotCreateNestedManyWithoutDocumentInput = {
@@ -406,14 +406,14 @@ export type DocumentSnapshotUncheckedUpdateManyWithoutDocumentNestedInput = {
 export type DocumentSnapshotCreateWithoutDocumentInput = {
   id?: string
   state: runtime.Bytes
-  lastIncludedSequence: bigint | number
+  lastUpdateId: bigint | number
   createdAt?: Date | string
 }
 
 export type DocumentSnapshotUncheckedCreateWithoutDocumentInput = {
   id?: string
   state: runtime.Bytes
-  lastIncludedSequence: bigint | number
+  lastUpdateId: bigint | number
   createdAt?: Date | string
 }
 
@@ -450,35 +450,35 @@ export type DocumentSnapshotScalarWhereInput = {
   id?: Prisma.StringFilter<"DocumentSnapshot"> | string
   documentId?: Prisma.StringFilter<"DocumentSnapshot"> | string
   state?: Prisma.BytesFilter<"DocumentSnapshot"> | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFilter<"DocumentSnapshot"> | bigint | number
+  lastUpdateId?: Prisma.BigIntFilter<"DocumentSnapshot"> | bigint | number
   createdAt?: Prisma.DateTimeFilter<"DocumentSnapshot"> | Date | string
 }
 
 export type DocumentSnapshotCreateManyDocumentInput = {
   id?: string
   state: runtime.Bytes
-  lastIncludedSequence: bigint | number
+  lastUpdateId: bigint | number
   createdAt?: Date | string
 }
 
 export type DocumentSnapshotUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DocumentSnapshotUncheckedUpdateWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type DocumentSnapshotUncheckedUpdateManyWithoutDocumentInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   state?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
-  lastIncludedSequence?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  lastUpdateId?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -488,7 +488,7 @@ export type DocumentSnapshotSelect<ExtArgs extends runtime.Types.Extensions.Inte
   id?: boolean
   documentId?: boolean
   state?: boolean
-  lastIncludedSequence?: boolean
+  lastUpdateId?: boolean
   createdAt?: boolean
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["documentSnapshot"]>
@@ -497,7 +497,7 @@ export type DocumentSnapshotSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   id?: boolean
   documentId?: boolean
   state?: boolean
-  lastIncludedSequence?: boolean
+  lastUpdateId?: boolean
   createdAt?: boolean
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["documentSnapshot"]>
@@ -506,7 +506,7 @@ export type DocumentSnapshotSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   id?: boolean
   documentId?: boolean
   state?: boolean
-  lastIncludedSequence?: boolean
+  lastUpdateId?: boolean
   createdAt?: boolean
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["documentSnapshot"]>
@@ -515,11 +515,11 @@ export type DocumentSnapshotSelectScalar = {
   id?: boolean
   documentId?: boolean
   state?: boolean
-  lastIncludedSequence?: boolean
+  lastUpdateId?: boolean
   createdAt?: boolean
 }
 
-export type DocumentSnapshotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "documentId" | "state" | "lastIncludedSequence" | "createdAt", ExtArgs["result"]["documentSnapshot"]>
+export type DocumentSnapshotOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "documentId" | "state" | "lastUpdateId" | "createdAt", ExtArgs["result"]["documentSnapshot"]>
 export type DocumentSnapshotInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   document?: boolean | Prisma.DocumentDefaultArgs<ExtArgs>
 }
@@ -539,7 +539,7 @@ export type $DocumentSnapshotPayload<ExtArgs extends runtime.Types.Extensions.In
     id: string
     documentId: string
     state: runtime.Bytes
-    lastIncludedSequence: bigint
+    lastUpdateId: bigint
     createdAt: Date
   }, ExtArgs["result"]["documentSnapshot"]>
   composites: {}
@@ -968,7 +968,7 @@ export interface DocumentSnapshotFieldRefs {
   readonly id: Prisma.FieldRef<"DocumentSnapshot", 'String'>
   readonly documentId: Prisma.FieldRef<"DocumentSnapshot", 'String'>
   readonly state: Prisma.FieldRef<"DocumentSnapshot", 'Bytes'>
-  readonly lastIncludedSequence: Prisma.FieldRef<"DocumentSnapshot", 'BigInt'>
+  readonly lastUpdateId: Prisma.FieldRef<"DocumentSnapshot", 'BigInt'>
   readonly createdAt: Prisma.FieldRef<"DocumentSnapshot", 'DateTime'>
 }
     
